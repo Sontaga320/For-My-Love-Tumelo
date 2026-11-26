@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For Tumelo 💙</title>
+  <meta name="description" content="Happy anniversary, Tumelo." />
+  <meta name="theme-color" content="#2f80ed" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ===========================================================
+       Colours: change these and the whole site changes with them
+       =========================================================== */
+    :root {
+      --bg-1: #eef7ff;
+      --bg-2: #cfe7ff;
+      --blue-200: #9fcdff;
+      --blue-400: #5aa9ff;
+      --blue-500: #2f80ed;
+      --blue-700: #1556b8;
+      --navy: #0b2a66;
+      --ink: #12315f;
+      --script: "Great Vibes", cursive;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "Quicksand", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--bg-1), var(--bg-2) 60%, #a8d2ff);
+      background-attachment: fixed;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    body.locked { overflow: hidden; }
+    [hidden] { display: none !important; }
+
+    #hearts {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60; /* above everything, so the trail shows even over the intro */
+    }
+
+    /* ===================== Buttons ===================== */
+    .btn {
+      font: 600 1.05rem var(--sans);
+      color: #fff;
+      background: linear-gradient(135deg, var(--blue-400), var(--blue-700));
+      border: 0;
+      padding: .85rem 2.2rem;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(21, 86, 184, .35);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 12px 30px rgba(21, 86, 184, .5); }
+    .btn:active { transform: scale(.97); }
+    .big-btn { font-size: 1.25rem; padding: 1rem 2.8rem; margin-top: 1.5rem; animation: pulse 2s infinite; }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 8px 24px rgba(21, 86, 184, .35); }
+      50% { box-shadow: 0 8px 42px rgba(21, 86, 184, .8); }
+    }
+
+    /* ===================== Big heart (intro + finale) ===================== */
+    .big-heart { display: inline-block; line-height: 0; animation: beat 1.6s ease-in-out infinite; filter: drop-shadow(0 14px 20px rgba(21, 86, 184, .4)); }
+    .big-heart svg { width: 100%; height: 100%; }
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.12); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.08); }
+    }
+
+    /* ===================== Intro ===================== */
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      background: radial-gradient(circle at 50% 40%, #e8f4ff, #8ec5ff);
+      transition: opacity 1s ease, visibility 1s;
+      text-align: center;
+      padding: 1rem;
+    }
+    #intro.gone { opacity: 0; visibility: hidden; }
+    .intro-script { font-family: var(--script); font-size: 3.4rem; color: var(--navy); }
+    .intro-hint { font-size: .9rem; letter-spacing: .15em; text-transform: uppercase; color: var(--blue-700); }
+
+    /* ===================== Hero ===================== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14vh 1.2rem 0;
+      text-align: center;
+      overflow: hidden;
+    }
+    .eyebrow {
+      letter-spacing: .45em;
+      text-transform: uppercase;
+      font-size: .85rem;
+      color: var(--blue-500);
+      opacity: 0;
+    }
+    body.started .eyebrow { animation: fadeUp 1.2s .2s forwards; }
+
+    .name {
+      font-family: var(--script);
+      font-weight: 400;
+      font-size: clamp(5rem, 22vw, 11rem);
+      line-height: 1.1;
+      color: var(--navy);
+      text-shadow: 0 4px 24px rgba(90, 169, 255, .6);
+    }
+    .name span {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(40px) scale(.6) rotate(-8deg);
+      filter: blur(8px);
+    }
+    body.started .name span {
+      animation: letterIn 1s cubic-bezier(.2, .9, .3, 1.3) forwards;
+      animation-delay: calc(.5s + var(--i) * .15s);
+    }
+    @keyframes letterIn { to { opacity: 1; transform: none; filter: blur(0); } }
+
+    .typewriter {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.1rem, 4vw, 1.6rem);
+      min-height: 2.4em;
+      margin-top: .5rem;
+    }
+    .caret { animation: blink 1s steps(2) infinite; color: var(--blue-500); }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 22vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .4rem;
+      font-size: .75rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--blue-700);
+      text-decoration: none;
+      z-index: 3;
+    }
+    .scroll-cue i {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(var(--blue-500), transparent);
+      animation: drip 1.8s infinite;
+    }
+    @keyframes drip {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+    /* waves at the bottom of the hero */
+    .waves { position: absolute; left: 0; bottom: 0; width: 100%; height: 22vh; pointer-events: none; }
+    .wave { position: absolute; left: 0; bottom: 0; width: 200%; height: 100%; animation: drift 14s linear infinite; }
+    .wave.w2 { animation-duration: 22s; animation-direction: reverse; opacity: .6; }
+    .wave.w3 { animation-duration: 30s; opacity: .4; }
+    @keyframes drift { to { transform: translateX(-50%); } }
+
+    /* ===================== Sections ===================== */
+    .section {
+      position: relative;
+      z-index: 3;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 6rem 1.4rem;
+      text-align: center;
+    }
+    .title {
+      font-family: var(--script);
+      font-weight: 400;
+      font-size: clamp(2.6rem, 9vw, 4.4rem);
+      color: var(--navy);
+      margin-bottom: 1.5rem;
+    }
+    .title::after {
+      content: "💙";
+      display: block;
+      font-size: 1.2rem;
+      margin-top: .2rem;
+    }
+    .title.big { font-size: clamp(2.2rem, 8vw, 4rem); line-height: 1.25; }
+    .subtitle { color: var(--blue-500); margin-bottom: 2rem; font-weight: 500; }
+
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    .w { display: inline-block; opacity: 0; transform: translateY(14px); filter: blur(4px); white-space: pre; }
+    .in .w, .answer.in .w { animation: wordIn .7s forwards; animation-delay: calc(var(--i) * 55ms + .3s); }
+    @keyframes wordIn { to { opacity: 1; transform: none; filter: blur(0); } }
+
+    .card {
+      background: rgba(255, 255, 255, .75);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, .95);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(21, 86, 184, .2);
+    }
+
+    /* ---------- Anniversary ---------- */
+    .anniv { padding: 2.2rem 1.4rem; }
+    .anniv .day { font-family: var(--script); font-size: clamp(3rem, 12vw, 5.5rem); color: var(--blue-500); line-height: 1.1; }
+    .anniv p { font-family: var(--serif); font-size: clamp(1.05rem, 3.2vw, 1.25rem); }
+
+    /* ---------- Letter ---------- */
+    .letter { padding: clamp(1.6rem, 5vw, 3.2rem); text-align: left; position: relative; }
+    .letter::before { content: "💙"; position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-size: 2.2rem; }
+    .letter p { font-family: var(--serif); font-size: clamp(1.05rem, 3.2vw, 1.25rem); margin-bottom: 1.2rem; }
+    .letter .signature { font-style: italic; text-align: right; margin: 1.8rem 0 0; }
+    .letter .signature span { font-family: var(--script); font-size: 2.2rem; color: var(--blue-500); }
+
+    /* ---------- Flip cards ---------- */
+    .reasons { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.4rem; }
+    .flip { background: none; border: 0; height: 190px; perspective: 900px; cursor: pointer; font: inherit; color: inherit; }
+    .flip-inner { position: relative; display: block; width: 100%; height: 100%; transition: transform .8s cubic-bezier(.3, .8, .3, 1); transform-style: preserve-3d; }
+    .flip.open .flip-inner { transform: rotateY(180deg); }
+    .face {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column;
+      gap: .4rem; padding: 1.2rem; border-radius: 20px;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      box-shadow: 0 12px 30px rgba(21, 86, 184, .25);
+    }
+    .front { background: linear-gradient(135deg, var(--blue-200), var(--blue-500)); color: #fff; }
+    .front b { font-family: var(--script); font-size: 3.4rem; font-weight: 400; line-height: 1; }
+    .front em { font-style: normal; font-size: 1.8rem; animation: bob 3s ease-in-out infinite; }
+    .back { background: #fff; transform: rotateY(180deg); font-family: var(--serif); font-style: italic; font-size: 1.1rem; border: 2px solid var(--blue-200); }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+    /* ---------- Promises ---------- */
+    .promises { list-style: none; max-width: 640px; margin: 0 auto; text-align: left; }
+    .promises li {
+      font-family: var(--serif); font-size: clamp(1.05rem, 3.4vw, 1.3rem);
+      padding: 1rem 1.2rem 1rem 3.2rem; margin-bottom: 1rem; position: relative;
+      background: rgba(255, 255, 255, .7); border-radius: 16px; box-shadow: 0 8px 22px rgba(21, 86, 184, .13);
+    }
+    .promises li::before { content: "💙"; position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); }
+    .promises li:nth-child(even) { transform: translateX(40px); }
+    .promises li:nth-child(odd) { transform: translateX(-40px); }
+    .promises li.in { transform: none; }
+
+    /* ---------- Finale ---------- */
+    .finale { padding-bottom: 8rem; }
+    .finale .big-heart { width: 140px; height: 126px; margin-bottom: 1rem; }
+    .answer {
+      margin: 2.5rem auto 0; max-width: 580px; padding: 2rem;
+      background: rgba(255, 255, 255, .85); border-radius: 24px;
+      box-shadow: 0 16px 40px rgba(21, 86, 184, .25);
+      font-family: var(--serif); font-size: 1.35rem;
+    }
+    .answer .closing-line { display: block; margin-top: 1rem; font-family: var(--script); font-size: 2.4rem; color: var(--blue-500); }
+
+    footer { position: relative; z-index: 3; text-align: center; padding: 2rem 1rem 3rem; color: var(--blue-700); font-size: .95rem; }
+
+    @media (max-width: 600px) {
+      .section { padding: 4rem 1.1rem; }
+      .scroll-cue { bottom: 24vh; }
+      .promises li:nth-child(even), .promises li:nth-child(odd) { transform: translateY(30px); }
+      .promises li.in { transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#7bbcff" /><stop offset="100%" stop-color="#1556b8" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <canvas id="hearts" aria-hidden="true"></canvas>
+
+  <!-- ============ INTRO ============ -->
+  <div id="intro">
+    <div class="big-heart" style="width:160px;height:144px">
+      <svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 86 C8 56 -2 28 17 12 C31 1 47 9 50 24 C53 9 69 1 83 12 C102 28 92 56 50 86 Z" fill="url(#heartGrad)" /></svg>
+    </div>
+    <p class="intro-script">For Tumelo</p>
+    <p class="intro-hint">Move your finger or mouse, hearts will follow</p>
+    <button id="openBtn" class="btn">Open 💙</button>
+  </div>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section id="hero" class="hero">
+      <p class="eyebrow">Happy Anniversary</p>
+      <h1 id="name" class="name" aria-label="Tumelo">Tumelo</h1>
+      <p class="typewriter"><span id="typed"></span><span class="caret">|</span></p>
+      <a href="#anniversary" class="scroll-cue" aria-label="Scroll down"><span>scroll</span><i></i></a>
+      <div class="waves" aria-hidden="true">
+        <svg class="wave w3" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 C150 20 300 100 450 60 S750 20 900 60 S1050 100 1200 60 V120 H0 Z" fill="#7bbcff" /></svg>
+        <svg class="wave w2" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 70 C150 110 300 30 450 70 S750 110 900 70 S1050 30 1200 70 V120 H0 Z" fill="#4a95f0" /></svg>
+        <svg class="wave w1" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 85 C150 60 300 110 450 85 S750 60 900 85 S1050 110 1200 85 V120 H0 Z" fill="#1f6fe0" /></svg>
+      </div>
+    </section>
+
+    <!-- ============ ANNIVERSARY ============ -->
+    <section id="anniversary" class="section">
+      <h2 class="reveal title">Our anniversary</h2>
+      <div class="card anniv reveal">
+        <!-- ✏️ EDIT: change the day / wording if you like -->
+        <div class="day">Friday</div>
+        <p data-words>A day I'm grateful to share with you, Tumelo.</p>
+      </div>
+    </section>
+
+    <!-- ============ LETTER ============ -->
+    <section id="letter" class="section">
+      <h2 class="reveal title">Something for you</h2>
+      <div class="card letter reveal">
+        <!-- ✏️ EDIT THIS: put in your own words, memories and little details only you two know. -->
+        <p data-words>Tumelo,</p>
+        <p data-words>It's our anniversary, and I wanted to say something special that a normal text could never hold.</p>
+        <p data-words>First, thank you. Thank you for giving us another chance. After how I hurt you, you had every reason to walk away, and you didn't. I don't take that lightly. Trust is something you give, not something I can ask for, so I'll keep earning it by how I treat you every day, not just by what I say.</p>
+        <p data-words>Thank you for your patience, your honesty, and the way you make ordinary days feel lighter. I'm truly sorry for the pain I caused, and I'm grateful that you still believe we're worth fighting for.</p>
+        <p class="signature" data-words>Always yours, <span>Sontaga</span></p>
+      </div>
+    </section>
+
+    <!-- ============ REASONS ============ -->
+    <section id="reasons" class="section">
+      <h2 class="reveal title">What I love about you</h2>
+      <p class="reveal subtitle">Tap a heart to open it</p>
+      <div class="reasons">
+        <!-- ✏️ EDIT THESE: make them real and personal. Add or remove cards freely. -->
+        <button class="flip reveal" aria-label="Reason one"><span class="flip-inner">
+          <span class="face front"><b>1</b><em>💙</em></span>
+          <span class="face back">Your smile. It makes a heavy day feel small.</span></span></button>
+        <button class="flip reveal" aria-label="Reason two"><span class="flip-inner">
+          <span class="face front"><b>2</b><em>💙</em></span>
+          <span class="face back">Your kindness. You care about people so deeply.</span></span></button>
+        <button class="flip reveal" aria-label="Reason three"><span class="flip-inner">
+          <span class="face front"><b>3</b><em>💙</em></span>
+          <span class="face back">Your laugh. I'd do anything to hear it.</span></span></button>
+        <button class="flip reveal" aria-label="Reason four"><span class="flip-inner">
+          <span class="face front"><b>4</b><em>💙</em></span>
+          <span class="face back">Your honesty, even when it's not easy.</span></span></button>
+        <button class="flip reveal" aria-label="Reason five"><span class="flip-inner">
+          <span class="face front"><b>5</b><em>💙</em></span>
+          <span class="face back">You make me want to be a better man.</span></span></button>
+        <button class="flip reveal" aria-label="Reason six"><span class="flip-inner">
+          <span class="face front"><b>6</b><em>💙</em></span>
+          <span class="face back">Because you are simply, wonderfully, you.</span></span></button>
+      </div>
+    </section>
+
+    <!-- ============ PROMISES ============ -->
+    <section id="promises" class="section">
+      <h2 class="reveal title">What I promise</h2>
+      <ul class="promises">
+        <!-- ✏️ EDIT THESE: only promise what you will really do. -->
+        <li class="reveal">I will own my mistakes and never repeat them.</li>
+        <li class="reveal">I will listen to understand, not just to reply.</li>
+        <li class="reveal">I will be honest with you, always.</li>
+        <li class="reveal">I will show up, and not only with words.</li>
+        <li class="reveal">I will appreciate you every single day.</li>
+      </ul>
+    </section>
+
+    <!-- ============ FINALE ============ -->
+    <section id="finale" class="section finale">
+      <div class="big-heart reveal">
+        <svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 86 C8 56 -2 28 17 12 C31 1 47 9 50 24 C53 9 69 1 83 12 C102 28 92 56 50 86 Z" fill="url(#heartGrad)" /></svg>
+      </div>
+      <h2 class="reveal title big">Happy Anniversary, Tumelo</h2>
+      <button id="finalBtn" class="btn big-btn">Open my heart 💙</button>
+      <div id="answer" class="answer" hidden>
+        <p data-words>Thank you for giving us another chance. I'll do my best to make you proud, one day at a time.</p>
+        <span class="closing-line">I love you, Tumelo</span>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>Made with 💙 for Tumelo, by Sontaga.</footer>
+
+  <script>
+    /* ===========================================================
+       ✏️ EASY SETTINGS
+       =========================================================== */
+    const CONFIG = {
+      // Lines typed under her name
+      typewriterLines: [
+        "Happy Anniversary, my love.",
+        "Thank you for giving us another chance.",
+        "I will keep earning your trust, every day.",
+        "You are my favourite person.",
+        "Every day with you is a gift."
+      ]
+    };
+
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const rand = (a, b) => a + Math.random() * (b - a);
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ---------------- Hearts canvas ---------------- */
+    const canvas = $("#hearts");
+    const ctx = canvas.getContext("2d");
+    let W, H, DPR;
+    const particles = [];
+    const BLUES = ["#5aa9ff", "#2f80ed", "#9fcdff", "#1556b8", "#7bbcff", "#c4e0ff"];
+
+    // the big heart that follows the pointer
+    const lead = { x: -100, y: -100, tx: -100, ty: -100, on: false };
+
+    function resize() {
+      DPR = Math.min(devicePixelRatio || 1, 2);
+      W = innerWidth; H = innerHeight;
+      canvas.width = W * DPR; canvas.height = H * DPR;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+
+    function heartPath(s) {
+      ctx.beginPath();
+      ctx.moveTo(0, s);
+      ctx.bezierCurveTo(-s * 1.5, -s * .2, -s * .7, -s * 1.3, 0, -s * .4);
+      ctx.bezierCurveTo(s * .7, -s * 1.3, s * 1.5, -s * .2, 0, s);
+      ctx.closePath();
+    }
+
+    // kind: "rise" (background), "trail" (follows pointer), "burst" (explosion)
+    function spawn(kind, x, y) {
+      const p = {
+        kind, x, y,
+        size: kind === "trail" ? rand(5, 11) : rand(7, 16),
+        vx: 0, vy: 0, rot: rand(-.5, .5), vr: rand(-.02, .02),
+        sway: rand(0, 6.28), swaySpeed: rand(.01, .03),
+        color: BLUES[(Math.random() * BLUES.length) | 0],
+        life: 1
+      };
+      if (kind === "rise") { p.x = rand(0, W); p.y = H + 30; p.vy = -rand(.5, 1.4); p.vx = rand(-.2, .2); p.fade = 0; }
+      if (kind === "trail") { p.vx = rand(-.7, .7); p.vy = -rand(.4, 1.3); p.fade = rand(.012, .02); }
+      if (kind === "burst") { p.vx = rand(-6, 6); p.vy = rand(-9, -2); p.fade = .008; }
+      particles.push(p);
+    }
+
+    function frame() {
+      ctx.clearRect(0, 0, W, H);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.sway += p.swaySpeed;
+        p.rot += p.vr;
+        if (p.kind === "burst") { p.vy += .2; p.vx *= .985; }
+        if (p.kind === "rise") p.x += Math.sin(p.sway) * .6;
+        p.x += p.vx; p.y += p.vy;
+
+        let alpha;
+        if (p.kind === "rise") {
+          alpha = .55;
+          if (p.y < -30) { particles.splice(i, 1); continue; }
+        } else {
+          p.life -= p.fade;
+          if (p.life <= 0) { particles.splice(i, 1); continue; }
+          alpha = p.life;
+        }
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        heartPath(p.size);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // the follower heart eases toward the pointer
+      if (lead.on) {
+        lead.x += (lead.tx - lead.x) * .14;
+        lead.y += (lead.ty - lead.y) * .14;
+        ctx.save();
+        ctx.translate(lead.x, lead.y - 18);
+        const pulse = 1 + Math.sin(performance.now() / 180) * .08;
+        ctx.scale(pulse, pulse);
+        ctx.fillStyle = "#2f80ed";
+        ctx.shadowColor = "rgba(47,128,237,.6)";
+        ctx.shadowBlur = 14;
+        heartPath(13);
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function burst(x, y, n = 30) { for (let i = 0; i < n; i++) spawn("burst", x, y); }
+
+    /* ---------------- Pointer / touch trail ---------------- */
+    let lastTrail = 0;
+    function follow(x, y, touch) {
+      lead.tx = x; lead.ty = y;
+      if (!lead.on) { lead.x = x; lead.y = y; }
+      lead.on = !touch;           // big follower on desktop only; touch gets the trail
+      const now = performance.now();
+      if (now - lastTrail > 35 && !reduceMotion) {
+        spawn("trail", x + rand(-6, 6), y + rand(-6, 6));
+        lastTrail = now;
+      }
+    }
+
+    /* ---------------- Rest of the page ---------------- */
+    function typewriter() {
+      const el = $("#typed"), lines = CONFIG.typewriterLines;
+      let line = 0, ch = 0, del = false;
+      if (reduceMotion) { el.textContent = lines[0]; return; }
+      (function tick() {
+        const t = lines[line];
+        el.textContent = t.slice(0, ch);
+        let wait = del ? 28 : 65;
+        if (!del && ch === t.length) { del = true; wait = 2300; }
+        else if (del && ch === 0) { del = false; line = (line + 1) % lines.length; wait = 500; }
+        else ch += del ? -1 : 1;
+        setTimeout(tick, wait);
+      })();
+    }
+
+    function splitName() {
+      const n = $("#name");
+      n.innerHTML = [...n.textContent.trim()].map((c, i) => `<span style="--i:${i}">${c}</span>`).join("");
+    }
+
+    function splitWords() {
+      $$("[data-words]").forEach(el => {
+        let i = 0;
+        const walk = node => [...node.childNodes].forEach(c => {
+          if (c.nodeType === 3) {
+            const f = document.createDocumentFragment();
+            c.textContent.split(/(\s+)/).forEach(part => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { f.append(part); return; }
+              const s = document.createElement("span");
+              s.className = "w"; s.style.setProperty("--i", i++); s.textContent = part;
+              f.append(s);
+            });
+            c.replaceWith(f);
+          } else if (c.nodeType === 1) walk(c);
+        });
+        walk(el);
+      });
+    }
+
+    function setupReveal() {
+      const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      }), { threshold: .18 });
+      $$(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 6) * 70 + "ms"; io.observe(el); });
+    }
+
+    function begin() {
+      $("#intro").classList.add("gone");
+      document.body.classList.remove("locked");
+      document.body.classList.add("started");
+      typewriter();
+      burst(innerWidth / 2, innerHeight / 2, 45);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      resize();
+      splitName(); splitWords(); setupReveal();
+
+      // hearts floating up in the background
+      if (!reduceMotion) {
+        const every = () => { spawn("rise"); setTimeout(every, innerWidth < 600 ? 700 : 420); };
+        every();
+      }
+      frame();
+
+      $("#openBtn").addEventListener("click", begin);
+
+      $$(".flip").forEach(card => card.addEventListener("click", e => {
+        card.classList.toggle("open");
+        burst(e.clientX, e.clientY, 12);
+      }));
+
+      $("#finalBtn").addEventListener("click", e => {
+        const a = $("#answer");
+        a.hidden = false;
+        requestAnimationFrame(() => a.classList.add("in"));
+        e.currentTarget.hidden = true;
+        const r = e.currentTarget.getBoundingClientRect();
+        for (let i = 0; i < 5; i++) setTimeout(() => burst(r.left + r.width / 2, r.top, 40), i * 300);
+        a.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      // hearts follow the mouse and any finger on the screen
+      addEventListener("pointermove", e => follow(e.clientX, e.clientY, e.pointerType === "touch"));
+      addEventListener("touchmove", e => { const t = e.touches[0]; if (t) follow(t.clientX, t.clientY, true); }, { passive: true });
+      addEventListener("touchstart", e => { const t = e.touches[0]; if (t) { follow(t.clientX, t.clientY, true); burst(t.clientX, t.clientY, 8); } }, { passive: true });
+      addEventListener("pointerdown", e => { if (e.pointerType !== "touch" && !e.target.closest(".flip, button")) burst(e.clientX, e.clientY, 10); });
+      document.addEventListener("mouseleave", () => { lead.on = false; });
+
+      addEventListener("resize", resize);
+    });
+  </script>
+</body>
+</html>
